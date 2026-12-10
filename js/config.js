@@ -21,8 +21,8 @@
      1. إعدادات Supabase — ضع بيانات مشروعك هنا لتفعيل الوضع السحابي
      ========================================================================== */
 
-  var SUPABASE_URL = "YOUR_SUPABASE_URL";
-  var SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  var SUPABASE_URL = "sb_publishable_gvIYjKMPyBZ4uKkWbdcSIA_Jr-4DskC";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im52YnNvcWxwaGl4cGxib2dta295Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4Njg4MTQsImV4cCI6MjExMjQ0NDgxNH0.HCXoJN3NDARahZPV0vcGJZrTrRKH6Y5vfDclyiFmatg";
 
   /* أسماء الجداول في Supabase */
   var TABLES = {
