@@ -1,0 +1,526 @@
+/* ==========================================================================
+   دعوة — ثيمات القوالب وبطاقة الدعوة
+   Themes are driven by CSS Variables so every invitation card can be
+   re-skinned by swapping one class: theme-wedding / theme-birthday /
+   theme-graduation / theme-event
+   ========================================================================== */
+
+/* ---------- 1. بطاقة الدعوة الأساسية ---------- */
+.invite-card {
+  /* قيم افتراضية آمنة قبل تطبيق أي ثيم */
+  --inv-bg: #f8fafc;
+  --inv-surface: #ffffff;
+  --inv-text: #0f172a;
+  --inv-muted: #64748b;
+  --inv-primary: #4f46e5;
+  --inv-on-primary: #ffffff;
+  --inv-accent: #db2777;
+  --inv-soft: #eef2ff;
+  --inv-border: #e2e8f0;
+  --inv-cover: linear-gradient(150deg, #e0e7ff, #c7d2fe);
+  --inv-cover-text: #1e1b4b;
+  --inv-pattern: none;
+  --inv-pattern-opacity: 0;
+  --inv-font: "Cairo", sans-serif;
+  --inv-display-font: "Cairo", sans-serif;
+  --inv-radius: 24px;
+  --inv-shadow: 0 24px 55px -30px rgba(15, 23, 42, 0.4);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--inv-border);
+  border-radius: var(--inv-radius);
+  background-color: var(--inv-surface);
+  color: var(--inv-text);
+  font-family: var(--inv-font);
+  text-align: center;
+  box-shadow: var(--inv-shadow);
+  isolation: isolate;
+}
+
+/* الغلاف العلوي للدعوة */
+.invite-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 208px;
+  padding: 30px 24px;
+  overflow: hidden;
+  background: var(--inv-cover);
+  color: var(--inv-cover-text);
+}
+
+.invite-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--inv-pattern);
+  opacity: var(--inv-pattern-opacity, 0.6);
+  pointer-events: none;
+}
+
+.invite-cover::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid currentColor;
+  border-radius: calc(var(--inv-radius) - 10px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.invite-kicker,
+.invite-monogram,
+.invite-cover-note {
+  position: relative;
+  z-index: 1;
+}
+
+.invite-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-family: var(--inv-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.invite-monogram {
+  font-family: var(--inv-display-font);
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.invite-cover-note {
+  max-width: 22ch;
+  font-family: var(--inv-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.7;
+  opacity: 0.84;
+}
+
+/* جسم الدعوة */
+.invite-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 22px 28px;
+  background-color: var(--inv-surface);
+}
+
+.invite-overline {
+  color: var(--inv-primary);
+  font-family: var(--inv-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.invite-names {
+  margin-block: 3px 2px;
+  color: var(--inv-text);
+  font-family: var(--inv-display-font);
+  font-size: clamp(1.55rem, 4.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.invite-sub {
+  max-width: 26ch;
+  color: var(--inv-muted);
+  font-family: var(--inv-font);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.invite-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.invite-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--inv-muted);
+  font-family: var(--inv-font);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.invite-meta svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--inv-primary);
+}
+
+/* العداد التنازلي */
+.invite-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 272px;
+  margin-block: 17px 2px;
+}
+
+.count-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 3px;
+  border: 1px solid var(--inv-border);
+  border-radius: 12px;
+  background-color: var(--inv-soft);
+}
+
+.count-box strong {
+  color: var(--inv-text);
+  font-family: var(--inv-font);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.45;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-box span {
+  color: var(--inv-muted);
+  font-family: var(--inv-font);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* زر تأكيد الحضور داخل البطاقة */
+.invite-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--inv-primary);
+  color: var(--inv-on-primary);
+  font-family: var(--inv-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.6;
+  box-shadow: 0 12px 24px -14px var(--inv-primary);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+button.invite-cta {
+  cursor: pointer;
+}
+
+.invite-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -14px var(--inv-primary);
+}
+
+.invite-cta:active {
+  transform: translateY(0);
+}
+
+/* ملاحظة صغيرة أسفل البطاقة */
+.invite-footnote {
+  margin-top: 13px;
+  color: var(--inv-muted);
+  font-family: var(--inv-font);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* ---------- 2. نسخة مصغّرة لمعرض القوالب ---------- */
+.invite-card--mini {
+  border-radius: 18px;
+  box-shadow: 0 22px 46px -26px rgba(15, 23, 42, 0.42);
+}
+
+.invite-card--mini .invite-cover {
+  min-height: 124px;
+  padding: 18px 14px;
+  gap: 5px;
+}
+
+.invite-card--mini .invite-cover::after {
+  inset: 8px;
+  border-radius: 12px;
+}
+
+.invite-card--mini .invite-kicker {
+  padding: 2px 8px;
+  font-size: 0.55rem;
+}
+
+.invite-card--mini .invite-monogram {
+  font-size: 1.7rem;
+}
+
+.invite-card--mini .invite-cover-note {
+  font-size: 0.6rem;
+}
+
+.invite-card--mini .invite-body {
+  padding: 15px 13px 16px;
+}
+
+.invite-card--mini .invite-overline {
+  font-size: 0.56rem;
+}
+
+.invite-card--mini .invite-names {
+  font-size: 1.06rem;
+  margin-block: 2px 0;
+}
+
+.invite-card--mini .invite-sub {
+  font-size: 0.64rem;
+}
+
+.invite-card--mini .invite-meta {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 9px;
+}
+
+.invite-card--mini .invite-meta span {
+  font-size: 0.59rem;
+}
+
+.invite-card--mini .invite-meta svg {
+  width: 11px;
+  height: 11px;
+}
+
+.invite-card--mini .invite-cta {
+  margin-top: 12px;
+  padding: 7px 16px;
+  font-size: 0.64rem;
+}
+
+.invite-card--mini .invite-countdown {
+  gap: 3px;
+  margin-block: 10px 0;
+}
+
+.invite-card--mini .count-box {
+  padding: 4px 2px;
+  border-radius: 8px;
+}
+
+.invite-card--mini .count-box strong {
+  font-size: 0.76rem;
+}
+
+.invite-card--mini .count-box span {
+  font-size: 0.48rem;
+}
+
+/* ==========================================================================
+   3. الثيمات الأربعة
+   ========================================================================== */
+
+/* ---------- ثيم الزفاف: أنيق، دافئ، رومانسي ---------- */
+.theme-wedding {
+  --inv-bg: #fbf4f1;
+  --inv-surface: #fffdfc;
+  --inv-text: #43272f;
+  --inv-muted: #8a6b73;
+  --inv-primary: #a9586b;
+  --inv-on-primary: #fff8f6;
+  --inv-accent: #d8a7a0;
+  --inv-soft: #f8ece8;
+  --inv-border: #efdcd7;
+  --inv-cover: linear-gradient(155deg, #f7e6e1 0%, #eac7c3 48%, #d6a0a8 100%);
+  --inv-cover-text: #4a2632;
+  --inv-pattern:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2px) 0 0 / 22px 22px,
+    radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.42) 0 1px, transparent 1.5px) 0 0 / 17px 17px;
+  --inv-pattern-opacity: 0.8;
+  --inv-font: "Amiri", "Cairo", serif;
+  --inv-display-font: "Amiri", "Cairo", serif;
+  --inv-radius: 28px;
+  --inv-shadow: 0 26px 60px -30px rgba(126, 65, 79, 0.5);
+}
+
+/* ---------- ثيم عيد الميلاد: مرح، ملوّن، احتفالي ---------- */
+.theme-birthday {
+  --inv-bg: #fff8e7;
+  --inv-surface: #fffdf7;
+  --inv-text: #3b2a16;
+  --inv-muted: #92714b;
+  --inv-primary: #e8590c;
+  --inv-on-primary: #ffffff;
+  --inv-accent: #e11d48;
+  --inv-soft: #fff1d6;
+  --inv-border: #f6e3be;
+  --inv-cover: linear-gradient(150deg, #fde68a 0%, #fca5a5 48%, #e9d5ff 100%);
+  --inv-cover-text: #4a2410;
+  --inv-pattern:
+    radial-gradient(circle at 16% 24%, rgba(225, 29, 72, 0.3) 0 1.5px, transparent 2px) 0 0 / 30px 30px,
+    radial-gradient(circle at 74% 64%, rgba(79, 70, 229, 0.26) 0 1.5px, transparent 2px) 0 0 / 26px 26px,
+    radial-gradient(circle at 46% 88%, rgba(5, 150, 105, 0.24) 0 1px, transparent 1.5px) 0 0 / 21px 21px;
+  --inv-pattern-opacity: 0.85;
+  --inv-font: "Baloo Bhaijaan 2", "Cairo", sans-serif;
+  --inv-display-font: "Baloo Bhaijaan 2", "Cairo", sans-serif;
+  --inv-radius: 26px;
+  --inv-shadow: 0 26px 60px -28px rgba(217, 119, 6, 0.42);
+}
+
+.theme-birthday .invite-cover::after {
+  border-style: dashed;
+  opacity: 0.4;
+}
+
+.theme-birthday .invite-kicker {
+  border-radius: 10px;
+  transform: rotate(-1.5deg);
+}
+
+.theme-birthday .invite-monogram {
+  font-weight: 800;
+}
+
+/* ---------- ثيم التخرج: وقور، أكاديمي، ذهبي ---------- */
+.theme-graduation {
+  --inv-bg: #f1f6f4;
+  --inv-surface: #ffffff;
+  --inv-text: #102e2b;
+  --inv-muted: #5e7a76;
+  --inv-primary: #0f766e;
+  --inv-on-primary: #f5fffc;
+  --inv-accent: #c7a34a;
+  --inv-soft: #e6f2ef;
+  --inv-border: #d8e8e3;
+  --inv-cover: linear-gradient(150deg, #0b3b3c 0%, #0f5d57 55%, #12857a 100%);
+  --inv-cover-text: #f4fbf8;
+  --inv-pattern:
+    linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, 0.09) 47%, transparent 48%) 0 0 / 26px 26px,
+    radial-gradient(circle at 78% 24%, rgba(199, 163, 74, 0.35) 0 1.5px, transparent 2px) 0 0 / 24px 24px;
+  --inv-pattern-opacity: 0.75;
+  --inv-font: "Reem Kufi", "Cairo", sans-serif;
+  --inv-display-font: "Reem Kufi", "Cairo", sans-serif;
+  --inv-radius: 24px;
+  --inv-shadow: 0 26px 60px -30px rgba(11, 59, 60, 0.55);
+}
+
+.theme-graduation .invite-kicker {
+  border-color: rgba(199, 163, 74, 0.75);
+  color: #f3e4b8;
+}
+
+.theme-graduation .invite-monogram {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- ثيم الفعاليات: عصري، جريء، تقني ---------- */
+.theme-event {
+  --inv-bg: #f3f4f8;
+  --inv-surface: #ffffff;
+  --inv-text: #16172b;
+  --inv-muted: #666b85;
+  --inv-primary: #4f46e5;
+  --inv-on-primary: #ffffff;
+  --inv-accent: #06b6d4;
+  --inv-soft: #eef0ff;
+  --inv-border: #dfe2f2;
+  --inv-cover: linear-gradient(140deg, #0f0c29 0%, #312e81 45%, #0891b2 100%);
+  --inv-cover-text: #f3f7ff;
+  --inv-pattern:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 0 0 / 22px 22px;
+  --inv-pattern-opacity: 0.7;
+  --inv-font: "Almarai", "Cairo", sans-serif;
+  --inv-display-font: "Almarai", "Cairo", sans-serif;
+  --inv-radius: 22px;
+  --inv-shadow: 0 26px 60px -28px rgba(49, 46, 129, 0.52);
+}
+
+.theme-event .invite-kicker {
+  border-color: rgba(6, 182, 212, 0.75);
+  background-color: rgba(6, 182, 212, 0.12);
+  color: #cffafe;
+}
+
+.theme-event .invite-cover::after {
+  border-color: rgba(6, 182, 212, 0.6);
+  opacity: 0.55;
+}
+
+.theme-event .invite-names {
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   4. تحسينات صغيرة للعرض داخل الهاتف والمعرض
+   ========================================================================== */
+.phone-screen .invite-countdown {
+  max-width: 244px;
+}
+
+.phone-screen .invite-cta {
+  width: calc(100% - 28px);
+  max-width: 224px;
+}
+
+.phone-screen .invite-body {
+  padding-bottom: 24px;
+}
+
+.template-preview .invite-cover::before {
+  background-size: 18px 18px;
+}
+
+@media (max-width: 400px) {
+  .invite-body {
+    padding-inline: 18px;
+  }
+
+  .invite-monogram {
+    font-size: 2rem;
+  }
+
+  .invite-names {
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-cta:hover {
+    transform: none;
+  }
+}

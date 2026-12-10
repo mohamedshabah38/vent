@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصمم الدعوة | دعوة</title>
+  <meta name="description" content="صمّم بطاقة دعوتك الإلكترونية التفاعلية وخصص الألوان والنصوص والتواريخ وشاهد التغييرات مباشرة." />
+  <meta name="theme-color" content="#f8fafc" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M14 22h36v22H14z' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='m14 23 18 13 18-13' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body>
+  <a class="skip-link" href="#builderForm">تجاوز إلى نموذج التعديل</a>
+
+  <!-- ========== شريط رأس المصمم ========== -->
+  <header class="site-header builder-header">
+    <div class="container builder-header-inner">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <a class="brand" href="index.html" aria-label="العودة إلى الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>دعوة</strong>
+            <small>STUDIO BUILDER</small>
+          </span>
+        </a>
+        <span class="builder-title-badge">
+          <span class="dot"></span>
+          <span>تصميم دعوة جديدة</span>
+        </span>
+      </div>
+
+      <!-- أزرار تبديل العرض على شاشات الجوال/الأجهزة اللوحية -->
+      <div class="builder-view-toggle" role="tablist" aria-label="تبديل العرض">
+        <button class="builder-view-btn is-active" id="btnViewEditor" type="button" role="tab" aria-selected="true" aria-controls="builderForm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>التعديل</span>
+        </button>
+        <button class="builder-view-btn" id="btnViewPreview" type="button" role="tab" aria-selected="false" aria-controls="builderLayout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <path d="M12 18h.01" />
+          </svg>
+          <span>المعاينة</span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>معرض القوالب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <div class="builder-layout" id="builderLayout" data-view="editor">
+
+      <!-- ========== العمود الأيسر: نموذج خيارات وتفاصيل الدعوة ========== -->
+      <div class="builder-pane-form">
+        <form id="builderForm" novalidate>
+
+          <!-- 1. نوع المناسبة والقالب -->
+          <section class="builder-section-card">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="2" />
+                <rect x="14" y="3" width="7" height="5" rx="2" />
+                <rect x="14" y="12" width="7" height="9" rx="2" />
+                <rect x="3" y="16" width="7" height="5" rx="2" />
+              </svg>
+              <span>نوع المناسبة والقالب</span>
+            </h2>
+            <p class="builder-section-desc">اختر طابع المناسبة ليتم ضبط الثيم الافتراضي والخط والألوان تلقائيًا.</p>
+
+            <div class="template-picker-grid" role="radiogroup" aria-label="اختر نوع المناسبة">
+              <label class="template-radio-card" data-template="wedding">
+                <input type="radio" name="template_type" value="wedding" checked />
+                <span class="template-radio-badge" style="background: linear-gradient(135deg, #a9586b, #d6a0a8);">💍</span>
+                <span class="template-radio-title">زفاف</span>
+              </label>
+
+              <label class="template-radio-card" data-template="birthday">
+                <input type="radio" name="template_type" value="birthday" />
+                <span class="template-radio-badge" style="background: linear-gradient(135deg, #e8590c, #fca5a5);">🎂</span>
+                <span class="template-radio-title">عيد ميلاد</span>
+              </label>
+
+              <label class="template-radio-card" data-template="graduation">
+                <input type="radio" name="template_type" value="graduation" />
+                <span class="template-radio-badge" style="background: linear-gradient(135deg, #0f766e, #c7a34a);">🎓</span>
+                <span class="template-radio-title">تخرج</span>
+              </label>
+
+              <label class="template-radio-card" data-template="event">
+                <input type="radio" name="template_type" value="event" />
+                <span class="template-radio-badge" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);">✨</span>
+                <span class="template-radio-title">فعالية</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- 2. المظهر والتصميم (الألوان والخط) -->
+          <section class="builder-section-card">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24" />
+              </svg>
+              <span>المظهر والتنسيق</span>
+            </h2>
+            <p class="builder-section-desc">حدد لون السمة ونوع الخط العربي المتناسق مع مناسبتك.</p>
+
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label class="form-label" id="themeColorLabel">
+                  <span>لون السمة الرئيسي (theme_color)</span>
+                </label>
+                <div class="color-picker-row">
+                  <div class="color-presets" id="colorPresets" role="group" aria-label="ألوان مقترحة">
+                    <button type="button" class="color-preset-btn is-active" data-color="#a9586b" style="background-color: #a9586b;" title="وردي كلاسيكي"></button>
+                    <button type="button" class="color-preset-btn" data-color="#e8590c" style="background-color: #e8590c;" title="برتقالي حيوي"></button>
+                    <button type="button" class="color-preset-btn" data-color="#0f766e" style="background-color: #0f766e;" title="أخضر زمردي"></button>
+                    <button type="button" class="color-preset-btn" data-color="#4f46e5" style="background-color: #4f46e5;" title="أزرق بنفسجي"></button>
+                    <button type="button" class="color-preset-btn" data-color="#db2777" style="background-color: #db2777;" title="وردي توتي"></button>
+                    <button type="button" class="color-preset-btn" data-color="#b45309" style="background-color: #b45309;" title="ذهبي دافئ"></button>
+                  </div>
+                  <label class="custom-color-wrap">
+                    <span>لون مخصص:</span>
+                    <input class="custom-color-input" type="color" id="theme_color" name="theme_color" value="#a9586b" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label" for="font_family">
+                  <span>نوع الخط العربي (font_family)</span>
+                </label>
+                <select class="form-control" id="font_family" name="font_family">
+                  <option value="Amiri">Amiri (أندلسي كلاسيكي — للمناسبات الوقورة والأعراس)</option>
+                  <option value="Cairo" selected>Cairo (عصري متوازن — شامل لكل المناسبات)</option>
+                  <option value="Baloo Bhaijaan 2">Baloo Bhaijaan 2 (مرح وانسيابي — لأعياد الميلاد والاحتفالات)</option>
+                  <option value="Reem Kufi">Reem Kufi (كوفي رسمي — لحفلات التخرج والأكاديميا)</option>
+                  <option value="Almarai">Almarai (تقني وأنيق — للقمم والمؤتمرات والفعاليات)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. نصوص وتفاصيل المناسبة -->
+          <section class="builder-section-card">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+              <span>تفاصيل ونصوص الدعوة</span>
+            </h2>
+            <p class="builder-section-desc">اكتب الكلمات الترحيبية والأسماء التي ستظهر للمدعوين.</p>
+
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label class="form-label" for="title">
+                  <span>العنوان الرئيسي (title)</span>
+                </label>
+                <input class="form-control" type="text" id="title" name="title" value="نورة &amp; سعد" placeholder="مثال: نورة &amp; سعد، أو حفل تخرج عبدالله" required />
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label" for="subtitle">
+                  <span>النص الترحيبي / الفرعي (subtitle)</span>
+                </label>
+                <input class="form-control" type="text" id="subtitle" name="subtitle" value="لحضور حفل زفافهما المبارك" placeholder="مثال: يسرنا دعوتكم لحضور حفلنا" />
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label" for="hosts">
+                  <span>الداعون / المضيفون (hosts)</span>
+                  <span class="optional">اختياري</span>
+                </label>
+                <input class="form-control" type="text" id="hosts" name="hosts" value="عائلة آل سعود وعائلة آل ناصر" placeholder="مثال: عائلة فلان وعائلة فلان" />
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. الموعد والمكان والروابط -->
+          <section class="builder-section-card">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>الزمان والمكان</span>
+            </h2>
+            <p class="builder-section-desc">حدد تاريخ ووقت المناسبة واسم القاعة وموقعها على الخريطة.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="event_date">
+                  <span>تاريخ المناسبة (event_date)</span>
+                </label>
+                <input class="form-control" type="date" id="event_date" name="event_date" value="" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="event_time">
+                  <span>الوقت (event_time)</span>
+                </label>
+                <input class="form-control" type="time" id="event_time" name="event_time" value="20:00" />
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label" for="venue_name">
+                  <span>اسم المكان / القاعة (venue_name)</span>
+                </label>
+                <input class="form-control" type="text" id="venue_name" name="venue_name" value="قاعة قصر الأفراح — الرياض" placeholder="مثال: فندق الفورسيزونز، الرياض" required />
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label" for="map_url">
+                  <span>رابط الخريطة Google Maps (map_url)</span>
+                  <span class="optional">اختياري</span>
+                </label>
+                <input class="form-control" type="url" id="map_url" name="map_url" value="https://maps.google.com" placeholder="https://maps.app.goo.gl/..." dir="ltr" />
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="form-label" for="cover_image_url">
+                  <span>رابط صورة الغلاف (cover_image_url)</span>
+                  <span class="optional">اختياري</span>
+                </label>
+                <input class="form-control" type="url" id="cover_image_url" name="cover_image_url" placeholder="https://example.com/cover.jpg" dir="ltr" />
+              </div>
+
+              <div class="form-group col-span-2">
+                <label class="switch-control" for="show_countdown">
+                  <div class="switch-label-wrap">
+                    <span class="switch-title">عرض العداد التنازلي للمناسبة (show_countdown)</span>
+                    <span class="switch-sub">يحسب الأيام والساعات المتبقية حتى تاريخ المناسبة في البطاقة</span>
+                  </div>
+                  <input class="switch-input" type="checkbox" id="show_countdown" name="show_countdown" checked />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. ميزات قادمة (Disabled & Wired in schema) -->
+          <section class="coming-soon-card" aria-labelledby="comingSoonTitle">
+            <span class="coming-soon-badge">
+              <span class="pulse-icon"></span>
+              <span>قريبًا في التحديث القادم</span>
+            </span>
+            <h3 id="comingSoonTitle" style="font-size: 1rem; margin-bottom: 6px;">ميزات المرحلة القادمة (مربوطة بالبيانات)</h3>
+            <p style="color: var(--muted); font-size: 0.8rem; line-height: 1.7; margin-bottom: 16px;">
+              هذه الحقول جاهزة ومحفوظة ضمن بنية البيانات الموحدة (`media_url` و `allow_post_event_photos`) وسيتم تفعيل تشغيلها بالكامل في المرحلة القادمة.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-group col-span-2 coming-soon-field">
+                <label class="form-label" for="media_url">
+                  <span>رابط مقطع صوتي / فيديو داخل الكرت (media_url)</span>
+                  <span class="optional">قريبًا</span>
+                </label>
+                <input class="form-control" type="url" id="media_url" name="media_url" placeholder="https://example.com/song.mp3 أو رابط فيديو" dir="ltr" disabled />
+              </div>
+
+              <div class="form-group col-span-2 coming-soon-field">
+                <label class="switch-control" for="allow_post_event_photos" style="opacity: 0.85;">
+                  <div class="switch-label-wrap">
+                    <span class="switch-title">السماح للمدعوين برفع صور بعد انتهاء الحدث (allow_post_event_photos)</span>
+                    <span class="switch-sub">ألبوم ذكريات تفاعلي تشاركي يظهر للمدعوين بعد انتهاء التاريخ</span>
+                  </div>
+                  <input class="switch-input" type="checkbox" id="allow_post_event_photos" name="allow_post_event_photos" disabled />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- شريط الإجراءات والحفظ -->
+          <div class="builder-actions-card">
+            <div class="builder-actions-copy">
+              <strong>جاهز لنشر دعوتك؟</strong>
+              <small>سيتم إنشاء رابط دعوة للمدعوين ورابط إدارة خاص بك</small>
+              <small class="builder-storage-note" id="storageModeNote" hidden></small>
+            </div>
+            <div class="builder-actions-submit">
+              <button class="btn btn-primary btn-lg" type="submit" id="btnPublish">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <span>حفظ ونشر الدعوة</span>
+              </button>
+              <p class="builder-form-note" id="publishFeedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ========== العمود الأيمن: المعاينة الحية للهاتف ========== -->
+      <aside class="builder-pane-preview" aria-label="معاينة حية للدعوة">
+        <div class="builder-preview-header">
+          <span class="builder-preview-label">
+            <span class="live-dot"></span>
+            <span>معاينة حية فورية</span>
+          </span>
+          <span id="previewThemeBadge" class="template-type">زفاف</span>
+        </div>
+
+        <div class="builder-phone-wrapper">
+          <div class="phone">
+            <span class="phone-notch" aria-hidden="true"></span>
+            <div class="phone-screen">
+              <!-- بطاقة الدعوة الحية المطابقة لثيمات المرحلة 1 -->
+              <article class="invite-card theme-wedding" id="liveCard">
+                <div class="invite-cover" id="liveCover">
+                  <span class="invite-kicker" id="liveKicker">دعوة زفاف</span>
+                  <span class="invite-monogram" id="liveMonogram">ن &amp; س</span>
+                  <span class="invite-cover-note" id="liveCoverNote">بكل الحب والفرح</span>
+                </div>
+                <div class="invite-body" id="liveBody">
+                  <p class="invite-overline" id="liveHosts">عائلة آل سعود وعائلة آل ناصر</p>
+                  <h3 class="invite-names" id="liveTitle">نورة &amp; سعد</h3>
+                  <p class="invite-sub" id="liveSubtitle">لحضور حفل زفافهما المبارك</p>
+
+                  <div class="invite-meta">
+                    <span id="liveMetaDateRow">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="3" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                      <span id="liveDateText">السبت ٢٤ أكتوبر ٢٠٢٦</span>
+                      <small id="liveTimeText" style="margin-inline-start: 4px; color: var(--muted);">(٨:٠٠ م)</small>
+                    </span>
+                    <span id="liveMetaVenueRow">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span id="liveVenueText">قاعة قصر الأفراح — الرياض</span>
+                    </span>
+                    <a id="liveMapLink" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--inv-primary); margin-top: 2px;">
+                      <span>عرض على الخريطة</span>
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" /></svg>
+                    </a>
+                  </div>
+
+                  <!-- العداد التنازلي التفاعلي -->
+                  <div class="invite-countdown" id="liveCountdownBlock" aria-hidden="true">
+                    <div class="count-box"><strong id="liveDays">00</strong><span>يوم</span></div>
+                    <div class="count-box"><strong id="liveHours">00</strong><span>ساعة</span></div>
+                    <div class="count-box"><strong id="liveMinutes">00</strong><span>دقيقة</span></div>
+                    <div class="count-box"><strong id="liveSeconds">00</strong><span>ثانية</span></div>
+                  </div>
+
+                  <span class="invite-cta" id="liveCta">تأكيد الحضور (RSVP)</span>
+                  <span class="invite-footnote">الدعوة مخصصة لحضوركم الكريم</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ========== نافذة النشر المنبثقة بعد الحفظ ========== -->
+  <div class="publish-modal-backdrop" id="publishModal" hidden>
+    <div class="publish-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span>تم حفظ دعوتك بنجاح!</span>
+      </h2>
+      <p class="publish-modal-desc">
+        دعوتك جاهزة للمشاركة الآن. يمكنك إرسال رابط المدعوين، والاحتفاظ برابط لوحة التحكم الخاصة بك لمتابعة ردود الحضور والتهاني.
+      </p>
+
+      <div class="link-copy-box">
+        <label for="inviteLinkInput">رابط الدعوة للمدعوين (شارك هذا الرابط مع ضيوفك):</label>
+        <div class="link-copy-row">
+          <input class="link-copy-input" type="text" id="inviteLinkInput" readonly />
+          <button class="btn btn-secondary btn-sm" type="button" data-copy-target="inviteLinkInput">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>نسخ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="link-copy-box">
+        <label for="dashboardLinkInput">رابط لوحة التحكم الخاصة بك (احتفظ به لمتابعة الحضور):</label>
+        <div class="link-copy-row">
+          <input class="link-copy-input" type="text" id="dashboardLinkInput" readonly />
+          <button class="btn btn-secondary btn-sm" type="button" data-copy-target="dashboardLinkInput">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>نسخ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="publish-modal-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="btnCloseModal">إغلاق ومتابعة التعديل</button>
+        <a class="btn btn-primary btn-sm" id="btnGoToInvite" href="#" target="_blank">
+          <span>معاينة صفحة الدعوة</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/builder.js"></script>
+</body>
+</html>

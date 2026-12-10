@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | دعوة</title>
+  <meta name="description" content="تابِع ردود الحضور ورسائل التهنئة لدعوتك الإلكترونية من لوحة واحدة." />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M14 22h36v22H14z' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='m14 23 18 13 18-13' fill='none' stroke='white' stroke-width='3'/%3E/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#dashboardMain">تجاوز إلى لوحة التحكم</a>
+
+  <!-- الشريط العلوي -->
+  <header class="dashboard-topbar">
+    <div class="dashboard-topbar-inner">
+      <a class="brand" href="index.html" aria-label="دعوة — الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>دعوة</strong>
+          <small>INVITATION STUDIO</small>
+        </span>
+      </a>
+      <div class="dashboard-topbar-actions">
+        <a class="btn btn-secondary btn-sm" href="builder.html">صمّم دعوة جديدة</a>
+        <a class="btn btn-primary btn-sm" href="index.html">الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="dashboardMain" class="dashboard-main">
+    <div class="dashboard-container">
+
+      <!-- حالة التحميل -->
+      <div class="dashboard-state" id="dashboardLoading" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>جارٍ تحميل بيانات الدعوة والردود…</span>
+      </div>
+
+      <!-- حالتي الخطأ والفراغ العام -->
+      <section class="dashboard-fallback" id="dashboardFallback" hidden aria-labelledby="dashboardFallbackTitle">
+        <span class="dashboard-fallback-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="m4 7 8 6 8-6" />
+            <path d="M3 3l18 18" />
+          </svg>
+        </span>
+        <h1 id="dashboardFallbackTitle">لم نجد هذه الدعوة</h1>
+        <p id="dashboardFallbackMessage">
+          قد يكون الرابط غير صحيح أو أن الدعوة حُذفت. تأكد من الرابط الذي وصلك من مصمم الدعوات، أو أنشئ دعوة جديدة.
+        </p>
+        <div class="dashboard-fallback-actions">
+          <a class="btn btn-primary btn-sm" href="builder.html">أنشئ دعوة جديدة</a>
+          <a class="btn btn-secondary btn-sm" href="index.html">العودة للرئيسية</a>
+        </div>
+      </section>
+
+      <!-- مساحة اختيار الدعوات المحفوظة محليًا والفتح اليدوي -->
+      <section class="dashboard-card" id="dashboardSelector">
+        <h2 class="dashboard-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="m8 14 2 2 4-4" />
+          </svg>
+          اختر دعوتك
+        </h2>
+        <p class="dashboard-section-desc">
+          الدعوات التي حفظتها في هذا المتصفح. افتح أي منها لعرض ردود الحضور ورسائل التهنئة.
+          إذا فتحت الصفحة برابط مباشر (<code>?slug=...&amp;key=...</code>) سيتم تحميل الدعوة تلقائيًا.
+        </p>
+
+        <div class="dashboard-selector-group" id="dashboardSelectorGroup" hidden>
+          <label class="form-label" for="myInvitationsSelect">الدعوات المحفوظة</label>
+          <select class="form-control" id="myInvitationsSelect"></select>
+          <button class="btn btn-primary btn-sm" id="btnOpenSelected" type="button">فتح الدعوة المختارة</button>
+        </div>
+        <p class="dashboard-empty" id="dashboardSelectorEmpty" hidden>لا توجد دعوات محفوظة في هذا المتصفح بعد. أنشئ دعوة من <a href="builder.html">مصمم الدعوات</a>.</p>
+
+        <div class="dashboard-divider">أو افتح يدويًا</div>
+
+        <div class="dashboard-manual-form" id="dashboardManualForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="dashboardManualSlug">الرابط المختصر (slug)</label>
+              <input class="form-control" type="text" id="dashboardManualSlug" placeholder="أدخل slug الدعوة، مثلًا: زفافي-abc123" aria-describedby="dashboardManualSlugHint" />
+              <span class="form-hint" id="dashboardManualSlugHint">يوجد slug الدعوة في رابط البطاقة: invite.html?slug=...</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dashboardManualKey">مفتاح المضيف (Owner Key)</label>
+              <input class="form-control" type="text" id="dashboardManualKey" placeholder="مفتاح المضيف من صفحة النشر" aria-describedby="dashboardManualKeyHint" />
+              <span class="form-hint" id="dashboardManualKeyHint">اختياري إذا كانت الدعوة محفوظة في هذا المتصفح، مطلوب للروابط المشتركة مباشرة.</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnDashboardLoadManual" type="button">تحميل الدعوة</button>
+        </div>
+      </section>
+
+      <!-- لقفل اللوحة عند عدم توفر المفتاح -->
+      <section class="dashboard-card" id="dashboardLock" hidden aria-labelledby="dashboardLockTitle">
+        <h2 id="dashboardLockTitle">لوحة خاصة بالمضيف</h2>
+        <div class="dashboard-notice" id="dashboardLockNotice" hidden></div>
+        <div class="form-group">
+          <label class="form-label" for="dashboardLockKey">أدخل مفتاح المضيف للمتابعة</label>
+          <input class="form-control" type="text" id="dashboardLockKey" placeholder="مفتاح المضيف (Owner Key)" />
+        </div>
+        <div class="dashboard-actions">
+          <button class="btn btn-primary" id="btnDashboardUnlock" type="button">فك القفل وعرض الردود</button>
+          <button class="btn btn-secondary btn-ghost" id="btnDashboardBackToSelector" type="button">العودة للاختيار</button>
+        </div>
+      </section>
+
+      <!-- محتوى لوحة التحكم (يظهر بعد الفتح) -->
+      <section class="dashboard-board" id="dashboardBoard" hidden>
+
+        <!-- بيانات الدعوة المختارة -->
+        <div class="dashboard-card dashboard-invite-card">
+          <div class="dashboard-invite-head">
+            <div>
+              <h1 id="dashboardInviteTitle">دعوة</h1>
+              <span class="template-chip" id="dashboardTemplateChip">زفاف</span>
+            </div>
+            <div class="dashboard-invite-actions">
+              <a class="btn btn-secondary btn-sm" id="btnDashboardGoToInvite" target="_blank" rel="noopener noreferrer">افتح بطاقة الضيف</a>
+            </div>
+          </div>
+          <p class="dashboard-invite-meta" id="dashboardInviteMeta"></p>
+
+          <div class="dashboard-link-row">
+            <label class="form-label" id="dashboardLinkLabel">رابط بطاقة الضيف (للمشاركة)</label>
+            <div class="link-copy-row">
+              <input class="link-copy-input" id="dashboardInviteLink" readonly />
+              <button class="btn btn-secondary btn-sm" id="btnDashboardCopyLink" type="button"><span>نسخ الرابط</span></button>
+            </div>
+            <p class="form-hint">أرسلي هذا الرابط لضيوفك؛ عند تأكيد حضورهم ستظهر ردودهم تلقائيًا في هذه اللوحة.</p>
+          </div>
+        </div>
+
+        <!-- بطاقات الإحصائيات -->
+        <div class="dashboard-stats">
+          <div class="stat-card stat-card--total">
+            <span class="stat-value" id="statTotal">٠</span>
+            <span class="stat-label">إجمالي الردود</span>
+          </div>
+          <div class="stat-card stat-card--attending">
+            <span class="stat-value" id="statAttending">٠</span>
+            <span class="stat-label">الحضور المؤكد</span>
+          </div>
+          <div class="stat-card stat-card--declining">
+            <span class="stat-value" id="statDeclining">٠</span>
+            <span class="stat-label">الاعتذارات</span>
+          </div>
+          <div class="stat-card stat-card--guests">
+            <span class="stat-value" id="statGuests">٠</span>
+            <span class="stat-label">إجمالي المدعوين المتوقعين</span>
+          </div>
+          <div class="stat-card stat-card--congrats">
+            <span class="stat-value" id="statCongrats">٠</span>
+            <span class="stat-label">رسائل التهنئة</span>
+          </div>
+        </div>
+
+        <!-- عوامل التصفية والبحث -->
+        <div class="dashboard-card dashboard-filters-card">
+          <div class="dashboard-filters">
+            <div class="filter-chips" id="dashboardFilterChips">
+              <button class="filter-chip is-active" data-filter="all" type="button">الكل</button>
+              <button class="filter-chip" data-filter="attending" type="button">الحضور</button>
+              <button class="filter-chip" data-filter="declining" type="button">الاعتذار</button>
+            </div>
+            <div class="form-group dashboard-search-group" style="margin:0">
+              <label class="form-label" for="dashboardSearch" style="margin-bottom:6px">البحث بالاسم أو التهنئة</label>
+              <input class="form-control" type="search" id="dashboardSearch" placeholder="ابحث باسم الضيف أو رسالة التهنئة…" />
+            </div>
+          </div>
+        </div>
+
+        <!-- قائمة الردود -->
+        <div class="dashboard-card">
+          <h2 class="dashboard-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+            ردود الحضور
+          </h2>
+          <p class="dashboard-empty" id="dashboardRsvpEmpty" hidden>لا توجد ردود بعد. شاركي رابط البطاقة مع ضيوفك لتبدأ جمع الردود.</p>
+          <div class="dashboard-rsvp-list" id="dashboardRsvpList"></div>
+        </div>
+
+        <!-- موجز التهنئات -->
+        <section class="dashboard-card dashboard-congrats">
+          <h2 class="dashboard-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            رسائل التهنئة من الضيوف
+          </h2>
+          <p class="dashboard-empty" id="dashboardCongratsEmpty" hidden>لا توجد رسائل تهنئة بعد.</p>
+          <div class="dashboard-congrats-list" id="dashboardCongratsList"></div>
+        </section>
+
+        <!-- قادم قريبًا: الإشراف على صور ما بعد المناسبة -->
+        <section class="dashboard-card dashboard-coming-soon" aria-labelledby="dashboardComingSoonTitle">
+          <span class="coming-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>قريبًا في التحديث القادم</span>
+          </span>
+          <h2 id="dashboardComingSoonTitle">إشراف على صور المدعوين بعد المناسبة</h2>
+          <p>
+            عندما يمكّن المضيف خيار «مشاركة صور ما بعد المناسبة» (<code>allow_post_event_photos</code>)،
+            سيصبح بالإمكان الإشراف على صور الضيوف واعتمادها قبل ظهورها في ألبوم الدعوة.
+          </p>
+          <p id="dashboardComingSoonNote"></p>
+          <ul class="dashboard-coming-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span>استقبال صور الضيوف بعد انتهاء المناسبة</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 1v6M12 17v6M4.22 4.22l5.66 5.66M17.78 17.78l5.66 5.66M2 12h6M20 12h6M4.93 4.93l5.66 5.66M17.78 4.22l5.66-5.66" />
+              </svg>
+              <span>مراجعة واعتماد الصور قبل النشر في الألبوم العام</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>إشعارات للمضيف عند ورود صور جديدة</span>
+            </li>
+          </ul>
+        </section>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="dashboard-footer">
+    <div class="dashboard-footer-inner">
+      <p>لوحة التحكم في منصة <strong>دعوة</strong> — بيانات الردود تُخزّن في هذا المتصفح حتى تُضبط مفاتيح Supabase في <code>js/config.js</code>.</p>
+      <nav class="dashboard-footer-links" aria-label="روابط المنصة">
+        <a href="index.html">الرئيسية</a>
+        <a href="builder.html">مصمم الدعوات</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

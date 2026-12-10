@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة | بطاقة دعوة إلكترونية</title>
+  <meta name="description" content="دعوة إلكترونية أنيقة: تفاصيل المناسبة، العداد التنازلي، الموقع على الخريطة، وتأكيد الحضور في مكان واحد." />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M14 22h36v22H14z' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='m14 23 18 13 18-13' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;500;600;700;800;900&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="invite-page">
+  <a class="skip-link" href="#inviteMain">تجاوز إلى الدعوة</a>
+
+  <!-- شريط علوي خفيف: شعار + رابط واحد فقط -->
+  <header class="invite-topbar">
+    <div class="invite-topbar-inner">
+      <a class="brand" href="index.html" aria-label="دعوة — الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>دعوة</strong>
+          <small>INVITATION STUDIO</small>
+        </span>
+      </a>
+      <a class="invite-topbar-link" href="builder.html">صمّم دعوتك</a>
+    </div>
+  </header>
+
+  <main id="inviteMain" class="invite-main">
+    <div class="invite-container">
+
+      <!-- حالة التحميل -->
+      <div class="invite-state" id="inviteLoading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>جارٍ تحميل الدعوة…</span>
+      </div>
+
+      <!-- الحالة البديلة: رابط ناقص أو دعوة غير موجودة -->
+      <section class="invite-fallback" id="inviteFallback" hidden aria-labelledby="fallbackTitle">
+        <span class="invite-fallback-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="m4 7 8 6 8-6" />
+            <path d="M3 3l18 18" />
+          </svg>
+        </span>
+        <h1 id="fallbackTitle">لم نجد هذه الدعوة</h1>
+        <p id="fallbackMessage">
+          قد يكون الرابط غير مكتمل أو أن الدعوة لم تعد متاحة. تأكد من الرابط الذي وصلك، أو أنشئ دعوة جديدة في دقائق.
+        </p>
+        <div class="invite-fallback-actions">
+          <a class="btn btn-primary btn-sm" href="builder.html">أنشئ دعوة جديدة</a>
+          <a class="btn btn-secondary btn-sm" href="index.html">العودة للرئيسية</a>
+        </div>
+      </section>
+
+      <!-- محتوى الدعوة -->
+      <div class="invite-stage" id="inviteStage" hidden>
+
+        <article class="invite-card theme-wedding" id="inviteCard">
+          <div class="invite-cover" id="inviteCover">
+            <span class="invite-kicker" id="inviteKicker">دعوة</span>
+            <span class="invite-monogram" id="inviteMonogram">💍</span>
+            <span class="invite-cover-note" id="inviteCoverNote">بكل الحب والفرح</span>
+          </div>
+
+          <div class="invite-body">
+            <p class="invite-overline" id="inviteHosts"></p>
+            <h1 class="invite-names" id="inviteTitle">دعوة</h1>
+            <p class="invite-sub" id="inviteSubtitle"></p>
+
+            <div class="invite-meta">
+              <span id="inviteDateRow" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span id="inviteDateText"></span>
+                <small class="invite-time-chip" id="inviteTimeText"></small>
+              </span>
+
+              <span id="inviteVenueRow" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span id="inviteVenueText"></span>
+              </span>
+            </div>
+
+            <!-- العداد التنازلي الحي (يظهر فقط عند تفعيله ووجود موعد قادم) -->
+            <div class="invite-countdown" id="inviteCountdown" role="timer" aria-live="off" hidden>
+              <div class="count-box"><strong id="inviteDays">00</strong><span>يوم</span></div>
+              <div class="count-box"><strong id="inviteHours">00</strong><span>ساعة</span></div>
+              <div class="count-box"><strong id="inviteMinutes">00</strong><span>دقيقة</span></div>
+              <div class="count-box"><strong id="inviteSeconds">00</strong><span>ثانية</span></div>
+            </div>
+
+            <p class="invite-past-note" id="invitePastNote" hidden>انتهت هذه المناسبة — شكرًا لكل من شاركنا فرحتها.</p>
+
+            <div class="invite-actions">
+              <a class="invite-cta" id="btnOpenMap" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>افتح الخريطة</span>
+              </a>
+
+              <a class="invite-cta invite-cta--outline" id="btnAddCalendar" href="#" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+                </svg>
+                <span>أضف إلى التقويم</span>
+              </a>
+
+              <button class="invite-cta" id="btnScrollRsvp" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span>تأكيد الحضور</span>
+              </button>
+
+              <button class="invite-cta invite-cta--ghost" id="btnDownloadIcs" type="button" hidden>
+                تحميل ملف .ics
+              </button>
+            </div>
+
+            <span class="invite-footnote">الدعوة مخصصة لحضوركم الكريم</span>
+          </div>
+        </article>
+
+        <!-- تأكيد الحضور ورسالة التهنئة -->
+        <section class="guest-panel" id="rsvpPanel" aria-labelledby="rsvpTitle">
+          <div class="guest-panel-head">
+            <h2 id="rsvpTitle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span>تأكيد الحضور</span>
+            </h2>
+            <p>يسعدنا أن نعرف إن كنت ستشرفنا بالحضور. اكتب اسمك وأضف رسالة تهنئة إن أردت.</p>
+          </div>
+
+          <form class="rsvp-form" id="rsvpForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="guestName">
+                <span>الاسم الكريم</span>
+              </label>
+              <input class="form-control" type="text" id="guestName" name="guest_name" placeholder="اكتب اسمك الكامل" autocomplete="name" maxlength="80" required aria-describedby="guestNameError" />
+              <span class="field-error" id="guestNameError" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label" id="statusLabel">هل ستشرفنا بالحضور؟</span>
+              <div class="rsvp-choice-group" role="radiogroup" aria-labelledby="statusLabel">
+                <label class="rsvp-choice">
+                  <input type="radio" name="status" value="attending" checked />
+                  <span>سأحضر بكل سرور</span>
+                </label>
+                <label class="rsvp-choice">
+                  <input type="radio" name="status" value="declining" />
+                  <span>أعتذر عن الحضور</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="guestsCountWrap">
+              <label class="form-label" for="guestsCount">
+                <span>عدد الحضور</span>
+                <span class="optional">من ١ إلى ٢٠</span>
+              </label>
+              <input class="form-control" type="number" id="guestsCount" name="guests_count" value="1" min="1" max="20" step="1" inputmode="numeric" />
+              <span class="field-error" id="guestsCountError" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="congratsMessage">
+                <span>رسالة تهنئة</span>
+                <span class="optional">اختياري</span>
+              </label>
+              <textarea class="form-control" id="congratsMessage" name="congrats_message" rows="3" maxlength="500" placeholder="شاركنا كلمة من القلب…"></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="btnSubmitRsvp">
+              <span>تأكيد الحضور</span>
+            </button>
+            <p class="form-hint">تُستخدم بياناتك لإحصاء الحضور فقط، ولا تُنشر للعامة.</p>
+            <div class="rsvp-feedback" id="rsvpFeedback" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <div class="rsvp-success" id="rsvpSuccess" role="status" aria-live="polite" hidden>
+            <span class="rsvp-success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <h3 id="rsvpSuccessTitle">تم تأكيد حضورك</h3>
+            <p id="rsvpSuccessText">شكرًا لك، سعداء بوجودك معنا.</p>
+            <span class="rsvp-receipt" id="rsvpReceipt"></span>
+          </div>
+        </section>
+
+        <!-- ميزات المرحلة القادمة -->
+        <section class="guest-panel invite-coming-soon" aria-labelledby="guestComingSoonTitle">
+          <span class="coming-soon-badge">
+            <span class="pulse-icon" aria-hidden="true"></span>
+            <span>قريبًا في التحديث القادم</span>
+          </span>
+          <h2 id="guestComingSoonTitle">بطاقة الوسائط وألبوم صور المناسبة</h2>
+          <p>
+            نعمل على إضافات تجعل الدعوة أكثر حياة: مقطع صوتي أو فيديو داخل الكرت،
+            ومشاركة صور المدعوين بعد انتهاء الحفل.
+          </p>
+          <ul class="guest-coming-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <span>وسائط داخل البطاقة (media_url)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+              <span>ألبوم صور تشاركي بعد الحدث (allow_post_event_photos)</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <noscript>
+        <div class="invite-fallback">
+          <h1>يلزم تفعيل JavaScript</h1>
+          <p>لعرض الدعوة وتأكيد الحضور، يرجى تفعيل JavaScript في متصفحك ثم إعادة تحميل الصفحة.</p>
+        </div>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- تذييل منصة خفيف -->
+  <footer class="invite-footer">
+    <div class="invite-footer-inner">
+      <p>صُنعت هذه الدعوة بواسطة <strong>دعوة</strong> — منصة الدعوات الإلكترونية.</p>
+      <nav class="invite-footer-links" aria-label="روابط المنصة">
+        <a href="index.html">الرئيسية</a>
+        <a href="builder.html">مصمم الدعوات</a>
+        <a href="index.html#templates">القوالب</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/invite.js"></script>
+</body>
+</html>
