@@ -89,6 +89,23 @@ for insert
 to anon, authenticated
 with check (true);
 
+-- ==========================================
+-- SUPABASE TABLE PERMISSIONS
+-- ==========================================
+
+-- Allow access to public schema
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+-- Invitations permissions
+GRANT SELECT, INSERT
+ON TABLE public.invitations
+TO anon, authenticated;
+
+-- RSVP permissions
+GRANT SELECT, INSERT
+ON TABLE public.rsvps
+TO anon, authenticated;
+
 -- ------------------------------------------------------------
 -- ملاحظات حول تشديد السياسات لاحقًا (للإنتاج)
 -- ------------------------------------------------------------
